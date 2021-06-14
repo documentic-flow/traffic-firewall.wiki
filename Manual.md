@@ -15,5 +15,44 @@ be carefull to using numbers on your keyboard as if it will not numbers turned o
 
 * Disable cloud-init, as not using cloud technology
 
-```touch /etc/cloud/cloud-init.disabled```
+`touch /etc/cloud/cloud-init.disabled`
 
+[https://www.networkreverse.com/2020/06/how-to-remove-cloud-init-from-ubuntu.html](https://www.networkreverse.com/2020/06/how-to-remove-cloud-init-from-ubuntu.html)
+
+`sudo reboot`
+
+`sudo apt-get update`
+
+If you encounter cannot update due to lock file issue, reboot raspbery pi. You could remove lock file, but it could break your machine as it states.
+
+`sudo apt-get upgrade -y`
+
+it will take for a while
+
+
+### Install Dnsmasq
+
+`sudo apt-get install dnsmasq -y`
+
+After installation this will fail start service due 53 port conflict. Very likely system-resolv program.
+
+To see what program using that port use netstat program which very likely need to install.
+
+`sudo apt-get install net-tools`
+
+[https://www.tecmint.com/install-netstat-in-linux/](https://www.tecmint.com/install-netstat-in-linux/)
+
+`sudo netstat -tulpn`
+
+
+`Disable systemd-resolved service`
+
+`sudo systemctl stop systemd-resolved.service`
+
+`sudo systemctl disable systemd-resolved.service`
+
+if you run now:
+
+`sudo true`
+
+You will get error: **_unable to resolve host ubuntu: Temporary failure in name resolution_**
