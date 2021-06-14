@@ -146,3 +146,82 @@ uncomment:
 ```
 IGNORE_RESOLVCONF=yes
 ```
+
+
+`sudo vim /etc/dnsmasq.conf`
+
+```
+interface=eth1
+
+dhcp-range=192.168.100.100,192.168.100.120,255.255.255.0,24h
+
+server=8.8.8.8
+
+server=8.8.4.4
+```
+
+Restart dnsmasq
+
+`sudo systemctl restart dnsmasq.service`
+
+
+### Setup SSH
+
+test from local machine can you login
+
+`ssh ubuntu@192.168.50.244`
+
+type in password
+
+`vim ~/.ssh/authorized_keys`
+
+paste in your machine public key
+
+`sudo vim /etc/ssh/sshd_config`
+
+```
+port 2442
+
+PasswordAuthentication no
+```
+
+Restart sshd service
+
+`sudo systemctl restart sshd.service`
+
+`exit`
+
+On your local machine update ssh config file
+
+`vim ~/.ssh/config`
+
+```
+Host ubuntu
+	User ubuntu
+	Hostname 192.168.50.244
+	port 2442
+```
+
+You should be able to connect now
+
+`ssh ubuntu`
+
+### Network connection
+
+shutdown raspberry
+
+`shutdown now`
+
+plugin laptop to eth1 network cable
+
+turn on raspberry
+
+should be able to see both ips
+
+Create ip forwarding
+
+[https://github.com/garyexplains/examples/blob/master/raspberry_pi_router.md](https://github.com/garyexplains/examples/blob/master/raspberry_pi_router.md)
+
+Create rc.local
+
+[hhttps://vpsfix.com/community/server-administration/no-etc-rc-local-file-on-ubuntu-18-04-heres-what-to-do/](hhttps://vpsfix.com/community/server-administration/no-etc-rc-local-file-on-ubuntu-18-04-heres-what-to-do/)
