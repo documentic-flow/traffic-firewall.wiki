@@ -225,3 +225,45 @@ Create ip forwarding
 Create rc.local
 
 [https://vpsfix.com/community/server-administration/no-etc-rc-local-file-on-ubuntu-18-04-heres-what-to-do/](https://vpsfix.com/community/server-administration/no-etc-rc-local-file-on-ubuntu-18-04-heres-what-to-do/)
+
+### Dnsmasq
+
+`sudo vim /etc/dnsmasq.conf`
+
+uncomment lines:
+
+```
+log-queries
+
+conf-dir=/etc/dnsmasq.d/,*.conf
+```
+
+`sudo systemctl restart dnsmasq.service `
+
+
+### Setup RSyslog
+
+`sudo vim rsyslog.conf`
+
+comment out
+
+```
+#$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
+```
+
+`cd /etc/rsyslog.d`
+
+`sudo touch 10-dnsmasq.conf`
+
+`sudo vim 10-dnsmasq.conf`
+
+```
+if $programname == 'dnsmasq' then /var/log/dnsmasq/dnsmasq.log
+
+if $programname == 'dnsmasq' and $msg contains 'query' then /var/log/dnsmasq/query.log
+
+if $programname == 'dnsmasq' and $msg contains 'reply' then /var/log/dnsmasq/reply.log
+```
+
+`sudo systemctl restart rsyslog.service`
+
