@@ -1,4 +1,4 @@
-## Format SD card and install Ubuntu server using Raspberry imager
+### Format SD card and install Ubuntu server using Raspberry imager
 
 * Add micro sd card to raspberry pi
 * Connect monitor, connect keyboard.
@@ -56,3 +56,20 @@ if you run now:
 `sudo true`
 
 You will get error: **_unable to resolve host ubuntu: Temporary failure in name resolution_**
+
+Enable dnsmasq:
+
+`sudo systemctl unmask hostapd`
+
+`sudo systemctl enable hostapd`
+
+`sudo systemctl start hostapd`
+
+
+Add hostname
+
+`sudo vim /etc/hosts`
+
+```
+127.0.0.1 localhost localhost.localdomain ubuntu
+```
