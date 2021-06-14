@@ -73,3 +73,76 @@ Add hostname
 ```
 127.0.0.1 localhost localhost.localdomain ubuntu
 ```
+
+`sudo systemctl restart dnsmasq.service`
+
+Restart Raspberry PI
+
+`sudo reboot`
+
+The resolv.conf symlink is broken now
+
+`ls -la /etc`
+
+Remove and create new one
+
+`cd /etc`
+
+`sudo rm resolv.conf`
+
+`sudo touch resolv.conf`
+
+`sudo vim resolv.conf`
+
+```
+nameserver 8.8.8.8
+```
+
+Restart dnsmasq
+
+`sudo systemctl restart dnsmasq.service`
+
+Test does connection works
+
+`ping google.com`
+
+
+### Netplan configuration
+
+Remove or backup netplan configuration file
+
+`mv 50-cloud-init.yaml 50-cloud-init.yaml.bak`
+
+Create new config
+
+`sudo touch 10-network.yaml`
+
+```
+network:
+	version: 2
+	ethernets:
+		eth0:
+			dhcp4: true
+			optional: true
+		eth1:
+			dhcp4: false
+			optional: true
+			addresses: [192.168.100.1/24]
+```
+
+Apply changes:
+
+`sudo netplan apply`
+
+
+### Setup dnsmasq
+
+`cd /etc/default`
+
+`sudo vim dnsmasq`
+
+uncomment:
+
+```
+IGNORE_RESOLVCONF=yes
+```
